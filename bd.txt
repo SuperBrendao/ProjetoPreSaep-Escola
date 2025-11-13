@@ -1,0 +1,94 @@
+create database EscolaSaep; USE EscolaSaep;
+##
+create table ALUNO
+(
+	ID_Aluno INT AUTO_INCREMENT PRIMARY KEY,
+	Nome_Aluno VARCHAR(100),	      #o aluno tem que ter um nome
+	CPF_Aluno VARCHAR(14), 		      #123.123.123-12
+	DataNacimento_Aluno DATE,             #dd/mm/yyyy
+	NumeroTelefone_Aluno VARCHAR(14),     #(11)12312-3123
+	Email_Aluno VARCHAR(100)              #email para contato
+);
+##
+create table PROFESSOR
+(
+	ID_PROFESSOR INT AUTO_INCREMENT PRIMARY KEY,
+	Nome_PROFESSOR VARCHAR(100),         #o aluno tem que ter um nome
+	CPF_PROFESSOR VARCHAR(14),	     #123.123.123-12
+	DataNacimento_PROFESSOR DATE, 	     #dd/mm/yyyy
+	NumeroTelefone_PROFESSOR VARCHAR(14),#(11)12312-3123
+	Email_PROFESSOR VARCHAR(100)         #email para contato
+);
+##
+create table TURMA
+(
+	ID_Turma INT PRIMARY KEY AUTO_INCREMENT,                       
+	Nome_Turma VARCHAR(50),              #a turma tem um nome
+	Turno_Turma ENUM('m','t','n'),       #a turma e de manha('m'),tarde('t') e noite('n')
+	Tipo_Turma VARCHAR(50)		     #ensino regular/aprendizagem/tecnico
+);
+##
+create table Boletim
+(
+	ID_boletim INT PRIMARY KEY AUTO_INCREMENT,
+	ID_Aluno INT,                       #aluno que tem materia
+	ID_materia INT,                   #professor da Materia
+	Nota1 INT,                          #nota do 1ºtrimeste
+	Nota2 INT,                          #nota do 2ºtrimeste
+	Nota3 INT                           #nota do 3ºtrimeste
+);
+##
+CREATE table matricula
+(
+	ID_Matricula INT PRIMARY KEY AUTO_INCREMENT,
+	ID_Aluno int,                        #
+	ID_Turma int			     #
+);
+##
+CREATE TABLE Materia 
+(
+	ID_Materia INT PRIMARY KEY AUTO_INCREMENT,
+	ID_Turma int,			     #
+	ID_Professor int,		     #
+	Nome_Materia varchar(50)	     #portugues/matematica/historia...
+);
+##
+##
+ALTER TABLE Matricula ADD FOREIGN KEY (ID_TURMA) REFERENCES TURMA(ID_TURMA)ON DELETE CASCADE;
+ALTER TABLE Matricula ADD FOREIGN KEY (ID_Aluno) REFERENCES aluno(ID_Aluno);
+##
+##
+ALTER TABLE Materia ADD FOREIGN KEY (ID_professor) REFERENCES professor(ID_professor);
+ALTER TABLE Materia ADD FOREIGN KEY (ID_turma) REFERENCES turma(ID_turma);
+##
+##
+ALTER TABLE Boletim ADD FOREIGN KEY (ID_ALUNO) REFERENCES ALUNO(ID_ALUNO);
+ALTER TABLE Boletim ADD FOREIGN KEY (ID_materia) REFERENCES materia(ID_materia);
+##
+##
+INSERT INTO Aluno (nome_aluno,cpf_aluno,DataNacimento_Aluno,NumeroTelefone_Aluno,Email_Aluno) 
+VALUES 
+('pedro','12312312312','2000-02-02','(31)12345-1234','pedro@exmplo.com');
+##
+INSERT INTO professor (nome_professor,cpf_professor,DataNacimento_professor,NumeroTelefone_professor,Email_professor) 
+VALUES 
+('matheus','23423423445','1999-03-03','(31)12345-1234','matheus@exemplo.com');
+##
+INSERT INTO Turma(nome_Turma,turno_Turma,tipo_turma)
+VALUES
+('testet','m','tecnico');
+##
+INSERT INTO materia(id_turma,id_professor,nome_materia)
+VALUES
+('1','1','matematica');
+##
+INSERT INTO matricula(id_turma,id_aluno)
+VALUES
+('1','1');
+##
+INSERT INTO Boletim(id_materia,id_aluno,nota1,nota2,nota3)
+VALUES
+('1','1','23','21','11');
+##
+
+
